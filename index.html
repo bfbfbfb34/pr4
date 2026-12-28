@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новогодняя открытка 2027 — Интерактивный сайт</title>
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<script src="js/index.js"></script>
+
+<body>
+    <canvas id="snow-canvas"></canvas>
+
+    <div class="garland-strip" id="garland-strip" aria-hidden="true"></div>
+
+    <header>
+        <nav class="desktop-nav">
+            <a href="#hero">Главная и таймер</a>
+            <a href="#interactives">Интерактивы</a>
+            <a href="#wishes">Пожелания</a>
+        </nav>
+        <button type="button" id="mobile-trigger" class="mobile-menu-toggle" aria-label="Открыть меню">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+        </button>
+        <nav id="mobile-menu" class="mobile-drawer">
+            <a href="#hero" class="mobile-link">Главная и таймер</a>
+            <a href="#interactives" class="mobile-link">Интерактивы</a>
+            <a href="#wishes" class="mobile-link">Пожелания</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero" class="hero">
+            <div class="hero-left">
+                <h1 class="hero-title">
+                    С Новым Годом:
+                    <span class="hero-title-grad" id="target-year-title">встречаем 2027 год</span>
+                </h1>
+                <p class="hero-text">
+                    Пусть этот год принесёт яркие победы, тёплые встречи и исполнение самых смелых идей.
+                    Нажимайте на ёлку, запускайте салют, открывайте предсказания и настраивайте открытку под себя.
+                </p>
+
+                <div class="live-badge">
+                    <span class="pulse-dot"></span>
+                    <span id="live-status-text">Обратный отсчёт в реальном времени</span>
+                </div>
+
+                <div class="timer-grid" aria-live="polite">
+                    <div class="timer-box">
+                        <span id="t-days" class="timer-val">00</span>
+                        <span class="timer-label">Дней</span>
+                    </div>
+                    <div class="timer-box">
+                        <span id="t-hours" class="timer-val">00</span>
+                        <span class="timer-label">Часов</span>
+                    </div>
+                    <div class="timer-box">
+                        <span id="t-minutes" class="timer-val">00</span>
+                        <span class="timer-label">Минут</span>
+                    </div>
+                    <div class="timer-box">
+                        <span id="t-seconds" class="timer-val">00</span>
+                        <span class="timer-label">Секунд</span>
+                    </div>
+                </div>
+
+                <div class="glass-card greeting-card">
+                    <div class="card-head">
+                        <p id="greeting-title" class="card-title">Для дорогих друзей и близких</p>
+                        <span class="badge-festive">Открытка</span>
+                    </div>
+                    <p id="greeting-body" class="card-summary">
+                        Желаю, чтобы каждый новый день начинался с вдохновения, рядом были верные люди,
+                        а все задуманные проекты складывались легко и красиво!
+                    </p>
+                </div>
+            </div>
+
+            <div class="glass-card scene-card">
+                <div class="scene-top">
+                    <h2 class="scene-title">Новогодняя сцена</h2>
+                    <span id="garland-mode-badge" class="badge-festive">Режим: Классика</span>
+                </div>
+
+                <div class="svg-stage" id="sky-stage" title="Нажмите на небо для салюта или на ёлку для смены гирлянды">
+                    <svg id="newyear-svg" viewBox="0 0 520 360" role="img" aria-label="Новогодняя ёлка и зимний пейзаж">
+                        <defs>
+                            <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#091326" />
+                                <stop offset="60%" stop-color="#13294b" />
+                                <stop offset="100%" stop-color="#1f3b64" />
+                            </linearGradient>
+                            <linearGradient id="treeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#16a34a" />
+                                <stop offset="100%" stop-color="#065f46" />
+                            </linearGradient>
+                        </defs>
+
+                        <rect width="520" height="360" fill="url(#skyGrad)" />
+
+                        <circle cx="95" cy="70" r="32" fill="#fef08a" opacity="0.92" />
+                        <circle cx="108" cy="64" r="28" fill="#0e1e38" />
+
+                        <g class="stars-group">
+                            <circle class="star s1" cx="55" cy="40" r="2" fill="#fff" />
+                            <circle class="star s2" cx="160" cy="52" r="2.5" fill="#fde68a" />
+                            <circle class="star s3" cx="220" cy="34" r="1.8" fill="#fff" />
+                            <circle class="star s4" cx="350" cy="48" r="2.2" fill="#bae6fd" />
+                            <circle class="star s5" cx="420" cy="32" r="2" fill="#fff" />
+                            <circle class="star s6" cx="470" cy="78" r="2.5" fill="#fde68a" />
+                            <circle class="star s7" cx="395" cy="105" r="1.6" fill="#fff" />
+                            <circle class="star s8" cx="145" cy="115" r="1.8" fill="#bae6fd" />
+                        </g>
+
+                        <ellipse cx="140" cy="335" rx="220" ry="55" fill="#cbd5e1" opacity="0.25" />
+                        <ellipse cx="390" cy="342" rx="240" ry="60" fill="#e2e8f0" opacity="0.22" />
+                        <path d="M0 315 Q130 285 260 310 T520 305 L520 360 L0 360 Z" fill="#f1f5f9" />
+
+                        <g id="interactive-tree" style="cursor: pointer;">
+                            <rect x="242" y="275" width="36" height="45" rx="4" fill="#78350f" />
+                            <polygon points="260,55 190,150 330,150" fill="url(#treeGrad)" />
+                            <polygon points="260,110 165,215 355,215" fill="url(#treeGrad)" />
+                            <polygon points="260,170 140,285 380,285" fill="url(#treeGrad)" />
+
+                            <polygon class="tree-star"
+                                points="260,28 267,47 288,47 271,59 277,78 260,66 243,78 249,59 232,47 253,47"
+                                fill="#fbbf24" />
+
+                            <g id="tree-lights">
+                                <circle class="bulb b1" cx="235" cy="128" r="6" />
+                                <circle class="bulb b2" cx="278" cy="134" r="6" />
+                                <circle class="bulb b3" cx="212" cy="182" r="7" />
+                                <circle class="bulb b4" cx="258" cy="192" r="7" />
+                                <circle class="bulb b5" cx="305" cy="178" r="7" />
+                                <circle class="bulb b6" cx="188" cy="248" r="7" />
+                                <circle class="bulb b7" cx="235" cy="258" r="7" />
+                                <circle class="bulb b8" cx="282" cy="246" r="7" />
+                                <circle class="bulb b9" cx="328" cy="260" r="7" />
+                            </g>
+                        </g>
+                    </svg>
+                </div>
+                <div class="controls-grid">
+                    <button type="button" id="btn-garland" class="action-btn">1. Режим гирлянды</button>
+                    <button type="button" id="btn-fireworks" class="action-btn">2. Запустить салют</button>
+                    <button type="button" id="btn-gift" class="action-btn">3. Открыть подарок</button>
+                    <button type="button" id="btn-music" class="action-btn">4. Мелодия: Выкл</button>
+                    <button type="button" id="btn-personalize" class="action-btn action-btn-accent">5. Своё
+                        поздравление</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="interactives" class="section-block">
+            <div class="section-header">
+                <h2 class="section-title">Интерактивная <span class="hero-title-grad">мастерская праздника</span></h2>
+                <p class="section-desc">
+                    Открывайте случайные предсказания на год или создайте именную открытку и скопируйте текст.
+                </p>
+            </div>
+
+            <div class="two-col-grid">
+                <div class="glass-card">
+                    <div class="card-head">
+                        <p class="card-title">Новогодний подарок-предсказание</p>
+                        <span class="badge-festive" id="gift-counter">Открыто: 0</span>
+                    </div>
+                    <p id="gift-result" class="card-summary gift-text">
+                        Нажмите кнопку «Открыть подарок» выше или здесь, чтобы узнать, что ждёт вас в новом году!
+                    </p>
+                    <button type="button" id="btn-gift-alt" class="action-btn action-btn-accent">Вытянуть
+                        предсказание</button>
+                </div>
+                <div class="glass-card" id="personalize-panel">
+                    <div class="card-head">
+                        <p class="card-title">Персонализация открытки</p>
+                    </div>
+                    <form id="personalize-form" class="form-stack">
+                        <input type="text" id="input-name" class="input-field"
+                            placeholder="Кому (например: Для Ани и Макса)">
+                        <textarea id="input-wish" class="input-field" rows="3"
+                            placeholder="Текст поздравления..."></textarea>
+                        <div class="form-actions">
+                            <button type="submit" class="action-btn action-btn-accent">Применить к открытке</button>
+                            <button type="button" id="btn-copy-wish" class="action-btn">Скопировать текст</button>
+                        </div>
+                        <span id="copy-status" class="copy-status"></span>
+                    </form>
+                </div>
+            </div>
+        </section>
+        <section id="wishes" class="section-block">
+            <div class="section-header">
+                <h2 class="section-title">Тёплые пожелания</h2>
+                <p class="section-desc">Три главных ориентира на весь наступающий год.</p>
+            </div>
+
+            <div class="cards-grid">
+                <div class="glass-card wish-card">
+                    <span class="tag tag-gold">Здоровье</span>
+                    <h3 class="wish-name">Энергия и баланс</h3>
+                    <p class="card-summary">Бодрости по утрам, спокойствия в важных делах и времени на полноценный
+                        отдых.</p>
+                </div>
+                <div class="glass-card wish-card">
+                    <span class="tag tag-cyan">Развитие</span>
+                    <h3 class="wish-name">Смелые проекты</h3>
+                    <p class="card-summary">Пусть новые идеи легко превращаются в реальные результаты, а трудности дают
+                        опыт.</p>
+                </div>
+                <div class="glass-card wish-card">
+                    <span class="tag tag-rose">Уют</span>
+                    <h3 class="wish-name">Близкие рядом</h3>
+                    <p class="card-summary">Тёплых вечеров дома, искреннего смеха и поддержки людей, которые ценят вас.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>
